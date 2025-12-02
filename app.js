@@ -21,6 +21,16 @@ class Billetera {
     alert(`Tu saldo actual disponible es: $${saldo}`);
   }
 
+  mostrarHistorial() {
+    let detalle = this.ingresos
+      .map(
+        (elemt) =>
+          `Descripcion: ${elemt.descripcion}, Monto: ${elemt.monto}`
+      )
+      .join("\n");
+    alert(`Tus ingresos realizados son:\n ${detalle}`);
+  }
+
   transaccion(tipo) {
     let descripcion = prompt("¿Cual es la descripcion de la operacion?").trim();
     if (descripcion.length == 0) {
@@ -70,8 +80,9 @@ const miBilletera = new Billetera(nombre, [], []);
 
 let opcion = prompt(`¿Cual es la operacion que vas a realizar?
    1- Ingresar dinero
-   2- Retirar dinero
+   2- Realizar una compra o un retiro
    3- Mostrar Saldo actual
+   4- Mostrar Historial de Ingresos
    0- Salir
    `);
 
@@ -88,10 +99,15 @@ while (opcion !== "0") {
     miBilletera.mostrarSaldo();
   }
 
+   if (opcion == "4") {
+    miBilletera.mostrarHistorial();
+  }
+
   opcion = prompt(`¿Cual es la operacion que vas a realizar?
    1- Ingresar dinero
-   2- Retirar dinero
+   2- Realizar una compra o un retiro
    3- Mostrar Saldo actual
+   4- Mostrar Historial de Ingresos
    0- Salir
    `);
 }
